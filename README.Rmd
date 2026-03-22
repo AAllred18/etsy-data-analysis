@@ -1,0 +1,119 @@
+---
+title: "Etsy Product Success Analysis"
+author: "Andrew Allred"
+---
+
+Link to Dataset: https://www.kaggle.com/datasets/yamqwe/etsy-retail-products-dataset 
+
+OVERVIEW
+This project analyzes an Etsy product dataset to better understand what drives product success.
+
+The goal is to identify patterns in:
+- pricing
+- ratings
+- listing characteristics (titles, images, descriptions)
+- brand-level performance
+
+Product success is measured using review count as a proxy for engagement.
+
+KEY QUESTIONS
+- What listing characteristics are associated with higher-performing products?
+- Does price, rating, or listing structure influence success?
+- Do larger brands outperform smaller ones?
+- What differentiates top-performing listings?
+- Are certain keywords associated with success?
+
+APPROACH
+1. Data Cleaning & Feature Engineering
+- Converted numeric fields (price, rating, reviews)
+- Split category hierarchy into structured columns
+- Created new features:
+    - name_length
+    - description_length
+    - photo_count
+- Created product type indicators (Handmade, Digital, Other)
+- Capped extreme price outliers at the 99th percentile
+- Log-transformed review counts to handle skew
+
+2. Exploratory Data Analysis
+Product-Level Analysis
+- Compared price, photos, title length, and rating against review count
+- Used scatterplots and boxplots to identify trends
+Finding:
+Individual listing features showed weak relationships with success.
+
+3. Brand-Level Analysis
+- Aggregated data at the brand level:
+    - number of listings
+    - total reviews
+    - average reviews per product
+Key Metrics:
+- Scale → number of listings
+- Efficiency → reviews per product
+Findings:
+- Larger brands generate more total reviews
+- However, some smaller brands outperform on a per-product basis
+This suggests that quality and positioning can outperform scale
+
+4. Statistical Testing
+Used t-tests to compare top-performing products (top 5%) vs others:
+Price	- Top products are significantly cheaper
+Photos - Top products have more images
+Title Length - Top products have longer titles
+Rating - Statistically higher, but practically small difference
+
+5. Regression Modeling
+Built a linear model using log(review count):
+Significant predictors:
+- Lower price → more reviews
+- Longer titles → more reviews
+- Slight positive effect from rating
+Not significant:
+- Photo count (after controlling for other variables)
+Key Insight:
+Listing features explain only a small portion of success (low R²), suggesting that other factors—such as brand strength, search ranking, and demand—play a larger role.
+
+6. Keyword Analysis (Titles vs Descriptions)
+Title Keywords
+- Used tokenization and relative frequency (lift)
+- Identified words overrepresented in top products
+Findings:
+- Successful listings use more specific, descriptive keywords
+- Examples: rhinestone, applique, headband
+Description Keywords
+- Performed similar analysis on descriptions
+Finding:
+- Descriptions contained significant noise:
+    - shipping details
+    - repeated templates
+    - non-product language
+Titles provided much clearer signals than descriptions
+
+Key Insights
+1. Price matters
+- Lower-priced products tend to perform better
+2. Titles matter more than descriptions
+- Clear, keyword-rich titles outperform long descriptions
+3. Photos help—but only to a point
+- More photos correlate with success, but are not independently significant
+4. Brand dynamics are critical
+- Scale increases total visibility
+- Efficiency varies widely across brands
+5. Success is not fully explained by listing features
+- Most variation in performance comes from unobserved factors
+
+Recommendations (For Etsy Sellers)
+Based on this analysis:
+- Keep pricing competitive within your niche
+- Use specific, descriptive keywords in titles
+- Include multiple high-quality images (5–8 recommended)
+- Focus on strong individual listings, not just quantity
+- Build brand presence over time
+
+Future Improvements
+If I were to extend this project, I would:
+- incorporate shop-level data (age, total sales, reviews over time)
+- analyze performance by product category
+- include time-based trends (seasonality)
+- explore search ranking and keyword competition
+- build a predictive model with additional features
