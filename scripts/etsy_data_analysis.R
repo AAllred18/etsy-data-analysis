@@ -6,7 +6,7 @@ library(tidyverse)
 
 setwd("C:/Users/Andrew Allred/Documents/PersonalProjects/Data_Analysis_Projects/etsy/")
 
-etsy_raw <- read_csv('/data/etsy.csv')
+etsy_raw <- read_csv("data/etsy.csv")
 
 # ----------------------------------------
 # DATA CLEANING & FEATURE ENGINEERING
@@ -138,21 +138,6 @@ outliers_reviews_plot
 
 # Overview of prepped dataset
 etsy
-
-# ----------------------------------------
-# DATA CLEANING & FEATURE ENGINEERING
-# ----------------------------------------
-
-# Price vs Success
-# Goal: Identify what drives product success on Etsy, focusing on pricing, ratings, and review volume, and evaluate how brand scale (number of listings) relates to overall performance.
-
-library(tidytext)
-library(stringr)
-library(tidyverse)
-
-setwd("C:/Users/Andrew Allred/Documents/PersonalProjects/Data_Analysis_Projects/etsy/")
-
-etsy_raw <- read_csv('etsy.csv')
 
 # ----------------------------------------
 # DATA CLEANING & FEATURE ENGINEERING
